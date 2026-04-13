@@ -38,6 +38,12 @@
   text-decoration: none;
 }
 
+.ctaButton:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(167, 139, 250, 0.35);
+  filter: brightness(1.1);
+}
+
 .profileWrapper {
   width: 410px;
   height: 400px;

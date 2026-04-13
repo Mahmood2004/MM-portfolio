@@ -1,5 +1,7 @@
 import "./App.css";
 import "./index.css";
+import { useState } from "react";
+import Loader from "./components/loader/loader";
 import { NavBar } from "./components/navBar/navbar";
 import { Hero } from "./components/hero/hero";
 import { About } from "./components/about/about";
@@ -10,17 +12,23 @@ import { Contact } from "./components/contact/contact";
 import { Footer } from "./components/footer/footer";
 
 function App() {
+  const [loading, setLoading] = useState(true);
 
   return (
     <>
-      <NavBar />
-      <Hero />
-      <About />
-      <Experience />
-      <Projects />
-      <Skills />
-      <Contact />
-      <Footer />
+      {loading && <Loader onFinish={() => setLoading(false)} />}
+      {!loading && (
+        <div>
+          <NavBar />
+          <Hero />
+          <About />
+          <Experience />
+          <Projects />
+          <Skills />
+          <Contact />
+          <Footer />
+        </div>
+      )}
     </>
   );
 }

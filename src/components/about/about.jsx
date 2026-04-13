@@ -1,6 +1,5 @@
-import React from "react";
 import styles from "./about.module.css";
-import { motion } from "framer-motion";
+import { statsData } from "../../data/data";
 
 export function About() {
   return (
@@ -13,30 +12,30 @@ export function About() {
         </div>
         <div className={styles.aboutText}>
           <p className={styles.introText}>
-            I'm a Web Developer focused on building secure, scalable, and
-            user-friendly web applications. Experienced in both frontend and
-            backend development, with a strong focus on clean architecture,
-            performance optimization, and responsive design.
+            I’m a Full Stack Developer with a strong focus on performance,
+            scalability, and clean user experience. I specialize in building
+            end-to-end web applications using modern JavaScript ecosystems and
+            backend frameworks.
           </p>
           <p>
-            Backed by a solid foundation in cybersecurity, including Cisco
-            certifications in Introduction to Cybersecurity and Cybersecurity
-            Essentials, enabling the development of web applications with
-            security best practices in mind.
+            My approach combines solid software engineering principles with
+            practical product thinking; from architecture and API design to
+            responsive UI development.
+          </p>
+          <p>
+            With hands-on experience in both freelance and team environments,
+            I’ve worked on real-world systems involving authentication,
+            role-based access, REST APIs, and AI-integrated features. I’m also
+            comfortable adapting quickly to new technologies and delivering
+            production-ready solutions independently.
           </p>
           <div className={styles.experienceHighlights}>
-            <div className={styles.highlightCard}>
-              <h3>50%</h3>
-              <p>Performance Improvement</p>
-            </div>
-            <div className={styles.highlightCard}>
-              <h3>100%</h3>
-              <p>Client Satisfaction</p>
-            </div>
-            <div className={styles.highlightCard}>
-              <h3>1+</h3>
-              <p>Years Experience</p>
-            </div>
+            {statsData.map((item, index) => (
+              <div key={index} className={styles.highlightCard}>
+                <h3>{item.value}</h3>
+                <p>{item.label}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

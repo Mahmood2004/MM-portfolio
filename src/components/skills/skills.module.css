@@ -11,6 +11,14 @@
   margin-bottom: 2rem;
 }
 
+.underline {
+  width: 125px;
+  height: 4px;
+  background: linear-gradient(90deg, #4315cdc9, #a78bfa);
+  margin: 0 auto;
+  border-radius: 2px;
+}
+
 .techGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -27,7 +35,7 @@
   text-align: center;
   text-decoration: none;
   backdrop-filter: blur(10px);
-
+  width: 8rem;
   transition: all 0.35s ease;
   position: relative;
 }
@@ -102,7 +110,61 @@
   }
 }
 
+.marqueeWrapper {
+  display: flex;
+  padding: 2rem 0;
+  flex-direction: column;
+  gap: 2rem;
+  overflow: hidden;
+  width: 100%;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+}
 
+/* shared row */
+.marquee {
+  display: flex;
+  gap: 2rem;
+  width: max-content;
+}
+
+.marqueeWrapper:hover .marquee {
+  animation-play-state: paused;
+}
+
+/* animation left → right */
+.leftToRight {
+  animation: scrollLeft 25s linear infinite;
+}
+
+/* animation right → left */
+.rightToLeft {
+  animation: scrollRight 25s linear infinite;
+}
+
+/* keyframes */
+@keyframes scrollLeft {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes scrollRight {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
 
 @media (max-width: 768px) {
   .technologies {
@@ -149,5 +211,4 @@
     height: 3px;
     margin-top: 1rem;
   }
-
 }

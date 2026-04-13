@@ -1,4 +1,3 @@
-import React from "react";
 import styles from "./hero.module.css";
 import profilePic from "../../assets/profile_pic.png";
 import { motion } from "framer-motion";
@@ -28,7 +27,8 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
-            Frontend Developer specializing in React
+            Full Stack Developer focused on building fast, scalable, and
+            user-friendly web applications.
           </motion.p>
           <br />
           <motion.p
@@ -36,8 +36,9 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            and focusing on building fast, responsive, user-focused web
-            applications.
+            I enjoy turning complex problems into clean, efficient digital
+            solutions using modern JavaScript frameworks and solid backend
+            architecture.
           </motion.p>
           <div className={styles.buttonsWrapper}>
             <motion.button
@@ -50,7 +51,7 @@ export function Hero() {
               Get in Touch <FaArrowRight style={{ marginLeft: "8px" }} />
             </motion.button>
             <motion.a
-              href="/Mahmod-Mohamad_CV.pdf"
+              href="/Mahmood-Mohamad_CV.pdf"
               download
               className={styles.ctaButton}
               initial={{ opacity: 0, y: 20 }}

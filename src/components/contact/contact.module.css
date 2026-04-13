@@ -8,6 +8,14 @@
   text-align: center;
 }
 
+.underline {
+  width: 125px;
+  height: 4px;
+  background: linear-gradient(90deg, #4315cdc9, #a78bfa);
+  margin: 0 auto;
+  border-radius: 2px;
+}
+
 .contactTitle h1 {
   color: #f9fafb;
   font-size: 4rem;
