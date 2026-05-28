@@ -63,12 +63,19 @@ export function Hero() {
           </div>
         </div>
         <div className={styles.profileWrapper}>
-          <img
-            src={profilePic}
-            alt="profile image"
-            className={styles.profilePic}
-          />
-        </div>
+  {/* floating blurred squares */}
+  <div className={`${styles.blurSquare} ${styles.topLeft}`}></div>
+  <div className={`${styles.blurSquare} ${styles.bottomRight}`}></div>
+
+  {/* black frame */}
+  <div className={styles.profileFrame}>
+    <img
+      src={profilePic}
+      alt="profile image"
+      className={styles.profilePic}
+    />
+  </div>
+</div>
       </section>
     </>
   );

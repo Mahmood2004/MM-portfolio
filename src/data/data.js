@@ -2,6 +2,7 @@ import restaurant from "../assets/restaurant.jpg";
 import wardrobe from "../assets/wardrobe.png";
 import digitalhub from "../assets/digitalHub_LMS.png";
 import beyondthesky from "../assets/beyond_the_sky.png";
+import nexpay from "../assets/nexpay.png";
 import {
   FaHtml5,
   FaCss3Alt,
@@ -22,6 +23,10 @@ import {
   SiPostgresql,
   SiGithub,
   SiNextdotjs,
+  SiTypescript,
+  SiFastify,
+  SiPrisma,
+  SiFastapi,
 } from "react-icons/si";
 
 export const statsData = [
@@ -122,6 +127,29 @@ export const projectsData = [
       "Admin dashboard for managing platform content",
     ],
   },
+  {
+    id: 5,
+    title: "NexPay",
+    description:
+      "A full-stack fintech platform with AI-powered financial assistance, enabling users to manage multi-currency wallets, perform secure transactions, and analyze financial activity through natural language interactions.",
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "Fastify",
+      "PostgreSQL",
+      "Prisma",
+      "FastAPI",
+      "Qdrant",
+      "Stripe",
+    ],
+    github: "https://github.com/ibrahimmabrouki/Full-Stack-NexPay",
+    image: nexpay,
+    highlights: [
+      "Multi-currency wallet system with deposits, peer-to-peer transfers, and currency conversion",
+      "AI financial assistant using RAG pipeline, Qdrant vector search, and LLM integration",
+      "Secure ledger-based transaction architecture with JWT authentication and Stripe payments",
+    ],
+  },
 ];
 
 export const techs = [
@@ -205,6 +233,27 @@ export const techs = [
     icon: SiGithub,
     name: "GitHub",
     color: "#ffffff",
+  },
+
+  {
+    icon: SiTypescript,
+    name: "TypeScript",
+    color: "#3178C6",
+  },
+  {
+    icon: SiFastify,
+    name: "Fastify",
+    color: "#ffffff",
+  },
+  {
+    icon: SiPrisma,
+    name: "Prisma ORM",
+    color: "#2D3748",
+  },
+  {
+    icon: SiFastapi,
+    name: "FastAPI",
+    color: "#009688",
   },
 ];
 

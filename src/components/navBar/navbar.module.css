@@ -4,7 +4,7 @@
   background-color: #080b15;
   display: flex;
   justify-content: flex-end;
-  height: 100px;
+  align-items: center;
   position: fixed;
   top: 0;
   left: 0;
