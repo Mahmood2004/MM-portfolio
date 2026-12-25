@@ -1,0 +1,8 @@
+.page {
+  padding: 72px;
+  font-family: "Schibsted Grotesk", sans-serif;
+}
+
+.page p {
+  font: 500 16px/1.4 "IBM Plex Sans Condensed", sans-serif;
+}

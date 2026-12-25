@@ -1,10 +1,21 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
+import { StrictMode } from "react";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { loadPage, matchRoute } from "./routes.js";
 
-createRoot(document.getElementById('root')).render(
+const root = document.getElementById("root");
+const route = matchRoute(window.location.pathname);
+const Page = await loadPage(route);
+
+const app = (
   <StrictMode>
-    <App />
-  </StrictMode>,
-)
+    <Page />
+  </StrictMode>
+);
+
+if (import.meta.env.DEV) {
+  // The dev server sends an empty page, so there is no HTML to pick up.
+  document.title = route.title;
+  createRoot(root).render(app);
+} else {
+  hydrateRoot(root, app);
+}

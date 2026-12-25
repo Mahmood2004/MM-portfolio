@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import styles from "./loader.module.css";
 
 const Loader = ({ onFinish }) => {
-  const text = "<MAHMOOD/>";
   const [displayed, setDisplayed] = useState("");
 
   useEffect(() => {
