@@ -1,0 +1,110 @@
+.page {
+  position: relative;
+  min-height: 760px;
+  padding-top: 60px;
+}
+
+.page h1 {
+  max-width: 430px;
+  font-size: 76px;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+.text {
+  max-width: 400px;
+  margin: 24px 0 30px;
+  font-size: 22px;
+}
+
+.drawing {
+  position: absolute;
+  top: -90px;
+  right: 0;
+  width: 900px;
+  height: 900px;
+}
+
+.stack {
+  top: 392px;
+  left: 300px;
+}
+
+.label {
+  top: 365px;
+  left: 662px;
+}
+
+/* The design covers 1440px and phones. Between them the drawing shrinks beside the text... */
+@media (max-width: 1399px) {
+  .drawing {
+    width: 728px;
+  }
+
+  .stack {
+    left: 222px;
+    --stack-scale: 0.74;
+  }
+
+  .label {
+    top: 372px;
+    left: 490px;
+  }
+}
+
+@media (max-width: 1269px) {
+  .drawing {
+    width: 500px;
+  }
+
+  .stack {
+    left: 246px;
+    --stack-scale: 0.66;
+  }
+
+  .label {
+    display: none;
+  }
+}
+
+/* ...and then moves below it, as on phones. */
+@media (max-width: 999px) {
+  .page {
+    min-height: 0;
+    padding-bottom: 30px;
+  }
+
+  .drawing {
+    position: relative;
+    top: 0;
+    width: auto;
+    height: 620px;
+    margin-top: 6px;
+  }
+
+  .stack {
+    top: 250px;
+    left: 50%;
+    --stack-scale: 0.8;
+  }
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding-top: 0;
+  }
+
+  .page h1 {
+    font-size: 54px;
+  }
+
+  .drawing {
+    height: 392px;
+  }
+
+  .stack {
+    top: 150px;
+    --stack-scale: 0.46;
+  }
+}

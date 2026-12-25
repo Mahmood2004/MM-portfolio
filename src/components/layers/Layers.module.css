@@ -1,0 +1,94 @@
+.stack {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform: scale(var(--stack-scale, 1)) rotateX(58deg) rotateZ(-38deg);
+  transform-style: preserve-3d;
+}
+
+.layer {
+  position: absolute;
+  top: -190px;
+  left: -290px;
+  width: 580px;
+  height: 380px;
+  border: 2.5px solid var(--ink);
+  /* Twelve small steps that read as the sheet's solid edge. */
+  box-shadow:
+    -1.2px 1.6px 0 var(--ink),
+    -2.5px 3.2px 0 var(--ink),
+    -3.7px 4.7px 0 var(--ink),
+    -4.9px 6.3px 0 var(--ink),
+    -6.2px 7.9px 0 var(--ink),
+    -7.4px 9.5px 0 var(--ink),
+    -8.6px 11px 0 var(--ink),
+    -9.9px 12.6px 0 var(--ink),
+    -11.1px 14.2px 0 var(--ink),
+    -12.3px 15.8px 0 var(--ink),
+    -13.6px 17.3px 0 var(--ink),
+    -14.8px 18.9px 0 var(--ink);
+  /* The sheets start together and move apart. */
+  animation: separate 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.layer[data-level="1"] {
+  transform: translateZ(150px);
+}
+
+.layer[data-level="2"] {
+  transform: translateZ(0);
+}
+
+.layer[data-level="3"] {
+  transform: translateZ(-150px);
+}
+
+.layer[data-level="4"] {
+  transform: translateZ(-300px);
+}
+
+.missing {
+  border-style: dashed;
+  box-shadow: none;
+}
+
+@keyframes separate {
+  from {
+    transform: translateZ(0);
+  }
+}
+
+.label {
+  position: absolute;
+  width: 238px;
+  padding-top: 14px;
+  border-top: 2px solid var(--ink);
+}
+
+.label::before {
+  position: absolute;
+  top: -2px;
+  right: 100%;
+  width: 22px;
+  height: 2px;
+  background: var(--ink);
+  content: "";
+}
+
+.label strong {
+  display: block;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.label span {
+  display: block;
+  margin-top: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer {
+    animation: none;
+  }
+}

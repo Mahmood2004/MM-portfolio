@@ -70,16 +70,28 @@ test("unknown addresses show the page-not-found page with a 404 status", async (
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(notFound.heading);
 });
 
-test("the site serves its own fonts", async ({ page }) => {
-  await page.goto("/work/nexpay");
-  const loaded = await page.evaluate(async () => {
-    await document.fonts.ready;
-    return [...document.fonts].filter((font) => font.status === "loaded").map((font) => font.family);
+test("fonts and everything else come from the site itself", async ({ page }) => {
+  const elsewhere = [];
+  page.on("request", (request) => {
+    if (!request.url().startsWith("http://localhost:4173/")) elsewhere.push(request.url());
   });
-  expect(loaded.map((family) => family.replaceAll('"', "")).sort()).toEqual([
-    "IBM Plex Sans Condensed",
-    "Schibsted Grotesk",
-  ]);
+  for (const path of ["/", "/work/nexpay", "/404.html"]) {
+    await page.goto(path);
+    const loaded = await page.evaluate(async () => {
+      const fonts = ["700 16px 'Schibsted Grotesk'", "400 16px 'IBM Plex Sans Condensed'"];
+      return (await Promise.all(fonts.map((font) => document.fonts.load(font)))).flat().length;
+    });
+    expect(loaded).toBe(2);
+  }
+  expect(elsewhere).toEqual([]);
+});
+
+test("the CV is the supplied file", async ({ request }) => {
+  const response = await request.get("/Mahmood-Mohamad_CV.pdf");
+  expect(response.headers()["content-type"]).toBe("application/pdf");
+  expect(createHash("md5").update(await response.body()).digest("hex")).toBe(
+    "2565e4a6e403f7755cb296e25d4059a2",
+  );
 });
 
 test("the favicon is the original file", async ({ page, request }) => {
@@ -89,11 +101,11 @@ test("the favicon is the original file", async ({ page, request }) => {
   expect(createHash("md5").update(file).digest("hex")).toBe("235bdd6049f953602089f124b25abfe6");
 });
 
-test("the current home page still works", async ({ page }) => {
+test("the previous home sections still work inside the new frame", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1, name: "Hi, I'm Mahmood" })).toBeVisible();
-  for (const id of ["about", "experience", "projects", "skills", "contact"]) {
+  for (const id of ["work", "experience", "about", "skills", "contact"]) {
     await expect(page.locator(`#${id}`)).toBeAttached();
   }
   expect(errors).toEqual([]);

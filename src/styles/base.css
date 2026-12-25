@@ -1,0 +1,101 @@
+@import "./fonts.css";
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--sheet);
+  color: var(--ink);
+  font: 400 17px/1.5 var(--sans);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+
+a:hover {
+  color: var(--cobalt);
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+/* Fills an element with the colour of a layer. */
+[data-tone="screen"] {
+  background-color: var(--screen);
+}
+
+[data-tone="api"] {
+  background-color: var(--api);
+}
+
+[data-tone="data"] {
+  background-color: var(--data);
+}
+
+[data-tone="ai"] {
+  background-color: var(--ai);
+}
+
+/* Keeps content on the page's shared left and right edges. */
+.wrap {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* Small supporting text. */
+.note {
+  color: var(--soft);
+  font: 400 16px/1.4 var(--condensed);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,27 @@
+/* The approved design's colours and typefaces. */
+:root {
+  --sheet: #f3f5f6;
+  --ink: #12161c;
+  --soft: #4a5361;
+  --line: #8c96a5;
+  --cobalt: #2443c9;
+
+  /* One colour per layer of an application. */
+  --screen: #ffffff;
+  --api: #c9d6fb;
+  --data: #bfe2cd;
+  --ai: #f6de86;
+
+  --sans: "Schibsted Grotesk", Arial, sans-serif;
+  --condensed: "IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
+
+  /* Space between the page's edge and its content. */
+  --gutter: 72px;
+}
+
+/* 760px is where the design changes to its phone layout. */
+@media (max-width: 760px) {
+  :root {
+    --gutter: 20px;
+  }
+}

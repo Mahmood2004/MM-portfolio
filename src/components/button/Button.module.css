@@ -1,0 +1,18 @@
+.button {
+  display: inline-block;
+  padding: 15px 24px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--cobalt);
+  color: #fff;
+}
+
+.large {
+  padding: 19px 30px;
+  font-size: 19px;
+}

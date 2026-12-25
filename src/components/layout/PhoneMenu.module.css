@@ -1,0 +1,35 @@
+.menu {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .menu[data-open] {
+    display: block;
+    min-height: calc(100vh - 64px);
+    min-height: calc(100dvh - 64px);
+    padding: 0 var(--gutter);
+  }
+
+  .menu a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 104px;
+    padding: 0 18px;
+    border: 2px solid var(--ink);
+    border-bottom: 0;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+  }
+
+  .menu a:last-child {
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .menu span {
+    font: 400 16px var(--condensed);
+    letter-spacing: 0;
+  }
+}

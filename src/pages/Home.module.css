@@ -1,0 +1,21 @@
+/* The previous sections were made without the shared base styles, so those are undone here. */
+.previous {
+  display: flow-root;
+  background: #0b0f1a;
+  color: #000;
+  font: 400 16px/normal "IBM Plex Sans", sans-serif;
+}
+
+:where(.previous) *,
+:where(.previous) *::before,
+:where(.previous) *::after {
+  box-sizing: content-box;
+}
+
+:where(.previous) :is(a, button, img) {
+  all: revert;
+}
+
+:where(.previous) * {
+  margin: 0;
+}

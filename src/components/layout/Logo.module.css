@@ -1,0 +1,122 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  color: var(--ink);
+  font-size: 29px;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.logo:hover {
+  color: var(--ink);
+}
+
+.logo b {
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+
+.drawing {
+  display: inherit;
+  align-items: inherit;
+}
+
+.logo svg {
+  flex: none;
+  width: auto;
+  height: 0.74em;
+  overflow: visible;
+  fill: none;
+  stroke: var(--cobalt);
+  stroke-width: 11;
+  transition: transform 0.45s cubic-bezier(0.3, 1.2, 0.4, 1);
+}
+
+.logo .open {
+  margin-right: 0.07em;
+}
+
+.logo .close {
+  margin-left: 0.02em;
+}
+
+.logo .d {
+  position: relative;
+  top: -0.045em;
+  height: 0.98em;
+  margin-left: 0.012em;
+  stroke-width: 14.5;
+}
+
+.d circle {
+  stroke: var(--ink);
+}
+
+.slash {
+  transform-origin: 56.5px 62px;
+  transition: transform 0.5s cubic-bezier(0.3, 1.5, 0.4, 1);
+}
+
+/* Pointed at, the slash stands up into a d and the brackets open. */
+.logo:is(:hover, :focus-visible) .slash {
+  transform: skewX(14.6deg);
+}
+
+.logo:is(:hover, :focus-visible) .open {
+  transform: translateX(-0.1em);
+}
+
+.logo:is(:hover, :focus-visible) .close {
+  transform: translateX(0.1em);
+}
+
+/* A touch screen has nothing to point with, so there it plays once by itself. */
+@media (hover: none) {
+  .playOnTouch .slash {
+    animation: stand 2.2s 1.1s;
+  }
+
+  .playOnTouch .open {
+    animation: open-left 2.2s 1.1s;
+  }
+
+  .playOnTouch .close {
+    animation: open-right 2.2s 1.1s;
+  }
+}
+
+@keyframes stand {
+  25%,
+  65% {
+    transform: skewX(14.6deg);
+  }
+}
+
+@keyframes open-left {
+  25%,
+  65% {
+    transform: translateX(-0.1em);
+  }
+}
+
+@keyframes open-right {
+  25%,
+  65% {
+    transform: translateX(0.1em);
+  }
+}
+
+@media (max-width: 760px) {
+  .logo {
+    font-size: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo svg,
+  .logo .slash {
+    animation: none;
+    transition: none;
+  }
+}

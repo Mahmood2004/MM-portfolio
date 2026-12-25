@@ -1,0 +1,11 @@
+.site {
+  position: relative;
+  overflow-x: clip;
+}
+
+/* The open phone menu takes the place of the page. */
+@media (max-width: 760px) {
+  .site[data-menu-open] > :is(main, footer) {
+    display: none;
+  }
+}
