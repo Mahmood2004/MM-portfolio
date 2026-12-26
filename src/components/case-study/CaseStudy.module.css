@@ -73,6 +73,12 @@
   }
 }
 
+@media (min-width: 1000px) and (max-width: 1099px) {
+  .header h1 {
+    font-size: 76px;
+  }
+}
+
 @media (max-width: 999px) {
   .header {
     display: block;
@@ -110,5 +116,11 @@
 
   .next {
     font-size: 36px;
+  }
+}
+
+@media (max-width: 359px) {
+  .header h1 {
+    font-size: 54px;
   }
 }

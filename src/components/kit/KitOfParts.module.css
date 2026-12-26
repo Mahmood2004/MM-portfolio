@@ -84,6 +84,7 @@
 
 .controls p {
   min-height: 81px;
+  margin-bottom: 10px;
   font-size: 19px;
   font-weight: 500;
   line-height: 1.42;
@@ -217,7 +218,8 @@
   .stage {
     --units-across: 12.5;
 
-    height: 390px;
+    /* Grows with the kit on the widest phones. */
+    height: max(390px, 65vw);
   }
 
   .still img {

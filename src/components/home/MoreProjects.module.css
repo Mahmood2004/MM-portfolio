@@ -88,7 +88,9 @@
     grid-column: 8 / 13;
   }
 
+  /* Each as wide as its words, so the longest one fits. */
   .layers span {
+    flex: auto;
     padding: 0 6px;
     font-size: 14px;
   }
@@ -105,5 +107,17 @@
 
   .small {
     margin-top: 52px;
+  }
+
+  .small img {
+    height: auto;
+    aspect-ratio: 346 / 230;
+  }
+}
+
+@media (max-width: 359px) {
+  .layers span {
+    padding: 0 4px;
+    font-size: 12px;
   }
 }

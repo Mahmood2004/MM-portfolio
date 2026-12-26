@@ -20,17 +20,19 @@ export function ProjectWalk() {
         className={styles.corridor}
         role="img"
         aria-label="A corridor with five project screens on its walls"
+        data-wall={current % 2 ? "right" : "left"}
+        style={{ "--at": current }}
       >
-        <div
-          className={styles.camera}
-          data-wall={current % 2 ? "right" : "left"}
-          style={{ "--stop": current }}
-        >
-          <div className={styles.floor} />
-          <div className={styles.ceiling} />
-          <div className={styles.leftWall} />
-          <div className={styles.rightWall} />
+        {["floor", "leftWall", "rightWall"].map((surface) => (
+          <div key={surface} className={styles.group}>
+            <div className={styles[surface]} />
+          </div>
+        ))}
+        <div className={styles.group}>
           <div className={styles.end}>More on GitHub</div>
+        </div>
+        <div className={styles.group}>
+          <div className={styles.ceiling} />
           {projects.map(({ path, image }, i) => (
             <div
               key={path}

@@ -34,7 +34,7 @@ test("the sections come in the approved order", async ({ page }) => {
 
 test("the corridor walks to each project", async ({ page }) => {
   const work = page.locator("#work");
-  const camera = page.getByRole("img", { name: /^A corridor/ }).locator("> div");
+  const floor = page.getByRole("img", { name: /^A corridor/ }).locator("> div").first();
   const places = new Set();
   for (const { name, path } of projects) {
     const button = work.getByRole("button", { name });
@@ -42,7 +42,7 @@ test("the corridor walks to each project", async ({ page }) => {
     await expect(work.locator("[aria-pressed=true]")).toHaveText([name]);
     await expect(work.getByRole("heading")).toHaveText([name]);
     await expect(work.getByRole("link")).toHaveAttribute("href", path);
-    places.add(await camera.evaluate((element) => getComputedStyle(element).transform));
+    places.add(await floor.evaluate((element) => getComputedStyle(element).transform));
   }
   expect(places.size).toBe(projects.length);
 });

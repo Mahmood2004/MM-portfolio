@@ -198,9 +198,9 @@
   .layer {
     top: 41%;
     left: 50%;
-    width: 350px;
+    width: min(350px, 100%);
     height: 400px;
-    margin: -200px 0 0 -175px;
+    margin: -200px 0 0 calc(min(350px, 100%) / -2);
   }
 
   .raised {
@@ -223,6 +223,16 @@
 
   .layer b {
     font-size: 15.5px;
+  }
+}
+
+@media (max-width: 359px) {
+  .layer ul {
+    padding: 14px 8px;
+  }
+
+  .layer b {
+    font-size: 13px;
   }
 }
 

@@ -12,6 +12,9 @@ const ANGLES = {
   below: [0, -QUARTER],
 };
 
+/** The least of the object's space a canvas shows from top to bottom, so that wide ones don't cut it off. */
+const UNITS_DOWN = 7.07;
+
 export const SIDES = ["front", "side", "top", "below"];
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
@@ -74,7 +77,7 @@ export function createTurntable(canvas, { onGrab, onView }) {
       center,
       yaw: angle[0] + offset[0],
       pitch: angle[1] + offset[1],
-      scale: (width / unitsAcross) * (1.42 - 0.42 * sheetOpacity),
+      scale: Math.min(width / unitsAcross, height / UNITS_DOWN) * (1.42 - 0.42 * sheetOpacity),
       sheetOpacity,
     });
   }

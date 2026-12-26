@@ -3,7 +3,7 @@
 }
 
 .layers {
-  margin-top: 44px;
+  margin-top: 60px;
 }
 
 /* Each job is a layer with a slanted top, a little darker than the one above it. */
@@ -88,6 +88,7 @@
   grid-column: 11 / 13;
   color: #363e4a;
   text-align: right;
+  text-wrap: balance;
 }
 
 /* The design covers 1440px and phones. The sizes between them follow from those two. */

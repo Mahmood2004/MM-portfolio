@@ -12,28 +12,34 @@
   perspective: 900px;
 }
 
-/* The whole corridor moves past the viewer. The screens hang 1000px apart. */
-.camera {
+/*
+ * The whole corridor moves past the viewer, in groups that all move the same way: the floor, each wall,
+ * the end, and the five screens, 1000px apart, with the ceiling. The groups are painted in the order of
+ * the HTML. In a single group, browsers sort the surfaces by depth and lose some of those that reach
+ * behind the viewer. From inside a corridor they never hide each other, so there is nothing to sort.
+ * Firefox only draws the ceiling in a group that is always in view, so it goes with the screens.
+ */
+.group {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translateZ(900px) rotateY(var(--look))
-    translate3d(var(--step-back), 0, calc(470px + var(--stop) * 1000px));
+    translate3d(var(--step-back), 0, calc(470px + var(--at) * 1000px));
   transform-style: preserve-3d;
   transition: transform 1.5s cubic-bezier(0.45, 0, 0.2, 1);
 }
 
-.camera[data-wall="left"] {
+.corridor[data-wall="left"] {
   --look: -61deg;
   --step-back: -230px;
 }
 
-.camera[data-wall="right"] {
+.corridor[data-wall="right"] {
   --look: 61deg;
   --step-back: 230px;
 }
 
-.camera > * {
+.group > * {
   position: absolute;
 }
 
@@ -185,7 +191,7 @@
     perspective: 620px;
   }
 
-  .camera {
+  .group {
     zoom: 0.52;
   }
 
@@ -209,7 +215,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .camera {
+  .group {
     transition: none;
   }
 }

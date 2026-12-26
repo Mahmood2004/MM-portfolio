@@ -142,8 +142,8 @@
 /* The design covers 1440px and phones. Between them the object moves clear of the text... */
 @media (max-width: 1240px) {
   .object {
-    --object-center: 0.775;
-    --units-across: 14.6;
+    --object-center: 0.77;
+    --units-across: 15.4;
   }
 }
 
@@ -203,7 +203,7 @@
   .object {
     --units-across: 6.9;
 
-    height: 400px;
+    height: clamp(400px, 102vw, 560px);
   }
 
   .sides {
@@ -225,6 +225,13 @@
     min-height: 76px;
     margin-top: 8px;
     font-size: 17.5px;
+  }
+}
+
+@media (max-width: 359px) {
+  .actions {
+    gap: 14px;
+    white-space: nowrap;
   }
 }
 
