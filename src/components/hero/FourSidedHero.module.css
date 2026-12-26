@@ -1,0 +1,239 @@
+.hero {
+  position: relative;
+  max-width: 1440px;
+  min-height: 900px;
+  /* The object turns behind the header. */
+  margin: -84px auto 0;
+}
+
+.intro {
+  position: absolute;
+  z-index: 1;
+  top: 126px;
+  left: var(--gutter);
+  width: 540px;
+}
+
+.intro h1 {
+  font-size: 104px;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.94;
+}
+
+.role {
+  margin-top: 22px;
+  color: var(--cobalt);
+  font-size: 26px;
+  font-weight: 500;
+}
+
+.text {
+  max-width: 420px;
+  margin-top: 26px;
+  font-size: 23px;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  gap: 26px;
+  align-items: center;
+  margin-top: 30px;
+  font-weight: 600;
+}
+
+.object {
+  /* Read by turntable.js: where the object stands, and how much of its space the canvas shows. */
+  --object-center: 0.7;
+  --units-across: 13.2;
+
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  /* Up and down still scrolls the page. */
+  touch-action: pan-y;
+}
+
+.object:active {
+  cursor: grabbing;
+}
+
+.controls {
+  position: absolute;
+  z-index: 1;
+  top: 706px;
+  left: var(--gutter);
+  width: 490px;
+}
+
+.sides {
+  display: inline-flex;
+  border: 2.5px solid var(--ink);
+  background: #fff;
+  vertical-align: middle;
+}
+
+.sides button {
+  width: 76px;
+  min-height: 48px;
+  padding: 8px 0 10px;
+  border-left: 2.5px solid var(--ink);
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.sides button:first-child {
+  border-left: 0;
+}
+
+.sides button:hover {
+  background: var(--api);
+}
+
+.sides button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.sides span {
+  display: block;
+  font: 500 15px/1.3 var(--condensed);
+}
+
+.sides b {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.tour {
+  min-height: 48px;
+  margin-left: 22px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.tour:hover {
+  color: var(--cobalt);
+}
+
+.caption {
+  min-height: 56px;
+  margin-top: 18px;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+.withTouch {
+  display: none;
+}
+
+/* The design covers 1440px and phones. Between them the object moves clear of the text... */
+@media (max-width: 1240px) {
+  .object {
+    --object-center: 0.775;
+    --units-across: 14.6;
+  }
+}
+
+/* ...and then moves below it, as on phones. */
+@media (max-width: 999px) {
+  .hero {
+    min-height: 0;
+    margin-top: 0;
+  }
+
+  .intro,
+  .controls {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    padding: 0 var(--gutter);
+  }
+
+  .intro {
+    padding-top: 42px;
+  }
+
+  .object {
+    --object-center: 0.5;
+    --units-across: 10.5;
+
+    position: relative;
+    height: 560px;
+  }
+}
+
+@media (max-width: 760px) {
+  .intro {
+    padding-top: 18px;
+  }
+
+  .intro h1 {
+    font-size: 57px;
+  }
+
+  .role {
+    margin-top: 14px;
+    font-size: 20px;
+  }
+
+  .text {
+    max-width: none;
+    margin-top: 16px;
+    font-size: 19px;
+  }
+
+  .actions {
+    margin-top: 20px;
+  }
+
+  .object {
+    --units-across: 6.9;
+
+    height: 400px;
+  }
+
+  .sides {
+    display: flex;
+  }
+
+  .sides button {
+    flex: 1;
+    width: auto;
+    padding: 12px 2px;
+    font-size: 15px;
+  }
+
+  .tour {
+    margin: 8px 0 0;
+  }
+
+  .caption {
+    min-height: 76px;
+    margin-top: 8px;
+    font-size: 17.5px;
+  }
+}
+
+@media (max-width: 760px), (hover: none) {
+  .withMouse {
+    display: none;
+  }
+
+  .withTouch {
+    display: inline;
+  }
+}
