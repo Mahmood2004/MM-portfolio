@@ -37,7 +37,7 @@ export default function AtizanLedger() {
       <Band tone="data" layer="Data" title="Data" note="What the system remembers">
         <Text>
           <p>
-            The platform stores its data in PostgreSQL. Its structure is not described publicly.
+            The platform stores its data in PostgreSQL.
           </p>
         </Text>
       </Band>

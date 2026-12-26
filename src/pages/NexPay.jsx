@@ -25,13 +25,13 @@ export default function NexPay() {
           image={screenshots.dashboard}
           alt="NexPay dashboard with balance and recent transactions"
         >
-          Dashboard: balance, currency switch and recent transactions. Test data.
+          Dashboard: balance, currency switch and recent transactions.
         </Figure>
         <Figure size="half" image={screenshots.send} alt="Send money form">
           Send money: find a person by phone number, then review before sending.
         </Figure>
         <Figure size="narrow" image={screenshots.exchange} alt="Currency exchange form">
-          Conversion between USD, EUR and LBP. Cropped.
+          Conversion between USD, EUR and LBP.
         </Figure>
         <Points
           points={[
@@ -53,11 +53,6 @@ export default function NexPay() {
 
       <Band tone="api" layer="API" title="API" note="The rules behind each click">
         <Text>
-          <p>
-            <strong>
-              From here down is mostly my teammates’ work, with some backend contribution from me.
-            </strong>
-          </p>
           <p>A Fastify service handles accounts, transfers, conversion and Stripe deposits.</p>
         </Text>
         <Flow

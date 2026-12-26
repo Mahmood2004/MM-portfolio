@@ -18,7 +18,7 @@ export default function DigitalHubLms() {
     <CaseStudy project={digitalHubLms} facts={facts} next={beyondTheSky}>
       <LmsLayers screen={{ src, srcSet, sizes: "(max-width: 760px) 400px, 640px" }} />
 
-      <Band tone="screen" title="The part I built" note="Real interface, demo data">
+      <Band tone="screen" title="The part I built" note="">
         <Points
           points={[
             [
