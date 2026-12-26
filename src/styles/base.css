@@ -29,6 +29,13 @@ figure {
   margin: 0;
 }
 
+h2 {
+  font-size: 54px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
 ul {
   padding: 0;
   list-style: none;
@@ -92,6 +99,12 @@ button {
 .note {
   color: var(--soft);
   font: 400 16px/1.4 var(--condensed);
+}
+
+@media (max-width: 760px) {
+  h2 {
+    font-size: 39px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

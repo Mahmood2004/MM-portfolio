@@ -1,0 +1,109 @@
+.more {
+  padding-top: 54px;
+}
+
+.more h2 {
+  margin-bottom: 44px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 26px;
+  align-items: start;
+}
+
+.large {
+  grid-column: 1 / 8;
+}
+
+.small {
+  grid-column: 9 / 13;
+  margin-top: 150px;
+}
+
+.grid figure {
+  border: 2px solid var(--ink);
+  overflow: hidden;
+}
+
+.grid img {
+  width: 100%;
+  height: auto;
+}
+
+/* The smaller file is rounded to whole pixels, so its own shape is slightly off. */
+.large img {
+  aspect-ratio: 1600 / 751;
+}
+
+.small img {
+  height: 230px;
+  object-fit: cover;
+  object-position: left;
+}
+
+.layers {
+  display: flex;
+  border: 2px solid var(--ink);
+  border-top: 0;
+}
+
+.layers span {
+  flex: 1;
+  height: 34px;
+  padding: 0 10px;
+  border-left: 2px solid var(--ink);
+  overflow: hidden;
+  font: 600 15px/34px var(--condensed);
+  white-space: nowrap;
+}
+
+.layers span:first-child {
+  border-left: 0;
+}
+
+.grid h3 {
+  margin-top: 22px;
+  font-size: 31px;
+  letter-spacing: -0.025em;
+}
+
+.grid h3 a {
+  text-decoration: none;
+}
+
+.grid h3 a:hover {
+  text-decoration: underline;
+}
+
+.grid p {
+  max-width: 520px;
+  margin-top: 10px;
+}
+
+/* The design covers 1440px and phones. The sizes between them follow from those two. */
+@media (max-width: 999px) {
+  .small {
+    grid-column: 8 / 13;
+  }
+
+  .layers span {
+    padding: 0 6px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 760px) {
+  .more h2 {
+    margin-bottom: 26px;
+  }
+
+  .grid {
+    display: block;
+  }
+
+  .small {
+    margin-top: 52px;
+  }
+}

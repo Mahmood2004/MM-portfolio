@@ -23,8 +23,8 @@ export default defineConfig([
       },
     },
     rules: {
-      // ESLint 9 can't see that <motion.div> uses "motion". Remove it here when Framer Motion goes.
-      'no-unused-vars': ['error', { varsIgnorePattern: '^([A-Z_]|motion$)' }],
+      // ESLint 9 can't see that <Component> uses "Component".
+      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]', argsIgnorePattern: '^[A-Z]' }],
     },
   },
   {

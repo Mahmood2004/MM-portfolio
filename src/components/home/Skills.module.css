@@ -1,0 +1,232 @@
+.skills {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 70px;
+  padding-top: 90px;
+  padding-bottom: 90px;
+}
+
+.skills h2 {
+  font-size: 64px;
+  letter-spacing: -0.045em;
+}
+
+.choices {
+  margin-top: 44px;
+}
+
+.choices button {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  align-items: center;
+  width: 100%;
+  padding: 16px 0;
+  border-top: 2.5px solid var(--ink);
+}
+
+.choices button:last-child {
+  border-bottom: 2.5px solid var(--ink);
+}
+
+.swatch {
+  grid-row: 1 / 3;
+  width: 26px;
+  height: 18px;
+  border: 2.5px solid var(--ink);
+}
+
+.choices strong {
+  font-size: 25px;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.choices button:is(:hover, [aria-pressed="true"]) strong {
+  color: var(--cobalt);
+}
+
+.layers {
+  position: relative;
+  height: 780px;
+  perspective: 2200px;
+}
+
+/* The other layers wait in a pile under the chosen one. */
+.layer {
+  position: absolute;
+  z-index: calc(5 - var(--order));
+  top: 43%;
+  left: 50%;
+  width: 760px;
+  height: 500px;
+  margin: -250px 0 0 -380px;
+  border: 2.5px solid var(--ink);
+  box-shadow:
+    -3px 4px 0 var(--ink),
+    -6px 8px 0 var(--ink),
+    -9px 12px 0 var(--ink),
+    -12px 16px 0 var(--ink);
+  transform: translateY(calc(var(--order) * 34px + 190px)) scale(0.62) rotateX(62deg)
+    rotateZ(-32deg);
+  transition: transform 0.8s cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+.raised {
+  z-index: 9;
+  box-shadow: 0 0 0 var(--ink);
+  transform: translateY(-70px);
+}
+
+.layer ul {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), 1fr);
+  gap: 10px;
+  align-items: center;
+  height: 100%;
+  padding: 26px;
+}
+
+.layer li {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  text-align: center;
+}
+
+.layer svg {
+  width: 62px;
+  height: 62px;
+}
+
+.layer li:hover svg {
+  color: var(--brand);
+}
+
+.layer b {
+  font-size: 19px;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+/* The design covers 1440px and phones. The sizes between them follow from those two. */
+@media (max-width: 1379px) {
+  .skills {
+    grid-template-columns: 300px 1fr;
+    gap: 50px;
+  }
+}
+
+@media (max-width: 1253px) {
+  .layer {
+    left: 0;
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .layer ul {
+    grid-template-columns: repeat(var(--fewer-columns), 1fr);
+  }
+}
+
+@media (max-width: 999px) {
+  .skills {
+    display: block;
+  }
+
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 30px;
+    border: 2.5px solid var(--ink);
+  }
+
+  .choices button,
+  .choices button:last-child {
+    display: block;
+    padding: 12px 0;
+    border: 0;
+    border-left: 2.5px solid var(--ink);
+    text-align: center;
+  }
+
+  .choices button:first-child {
+    border-left: 0;
+  }
+
+  .choices button > span {
+    display: none;
+  }
+
+  .choices button[aria-pressed="true"] {
+    background: var(--ink);
+  }
+
+  .choices button[aria-pressed="true"] strong {
+    color: #fff;
+  }
+
+  .layers {
+    margin-top: 30px;
+  }
+}
+
+@media (max-width: 760px) {
+  .skills {
+    padding-top: 60px;
+    padding-bottom: 50px;
+  }
+
+  .skills h2 {
+    font-size: 43px;
+  }
+
+  .choices {
+    margin-top: 20px;
+  }
+
+  .choices strong {
+    font-size: 16px;
+  }
+
+  .layers {
+    height: 670px;
+    margin-top: 22px;
+  }
+
+  .layer {
+    top: 41%;
+    left: 50%;
+    width: 350px;
+    height: 400px;
+    margin: -200px 0 0 -175px;
+  }
+
+  .raised {
+    transform: translateY(-76px);
+  }
+
+  .layer ul {
+    gap: 4px;
+    padding: 14px;
+  }
+
+  .layer li {
+    gap: 8px;
+  }
+
+  .layer svg {
+    width: 42px;
+    height: 42px;
+  }
+
+  .layer b {
+    font-size: 15.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer {
+    transition: none;
+  }
+}

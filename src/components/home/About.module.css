@@ -1,0 +1,160 @@
+/* The last and darkest layer under the experience, with the same slanted edges. */
+.about {
+  position: relative;
+  z-index: 1;
+  height: 920px;
+  margin-top: -30px;
+  overflow: hidden;
+  background: #17191d;
+  clip-path: polygon(0 30px, 100% 0, 100% 100%, 0 calc(100% - 30px));
+  color: #fff;
+}
+
+.portrait {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 660px;
+}
+
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+
+.content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-top: 96px;
+  padding-bottom: 60px;
+}
+
+.content h2 {
+  max-width: 760px;
+  font-size: 108px;
+  letter-spacing: -0.058em;
+  line-height: 0.92;
+}
+
+.text {
+  display: grid;
+  grid-template-columns: 320px 320px;
+  gap: 36px;
+  margin-top: auto;
+}
+
+.text p {
+  font-size: 18.5px;
+  text-wrap: pretty;
+}
+
+.text p:first-child {
+  font-weight: 600;
+}
+
+.education {
+  width: 676px;
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 2px solid #fff;
+  color: #e4e9ee;
+}
+
+/* The design covers 1440px and phones. The sizes between them follow from those two. */
+@media (max-width: 1439px) {
+  .portrait {
+    width: calc(100vw - 780px);
+  }
+}
+
+@media (max-width: 1239px) {
+  .portrait {
+    width: calc(100vw - 640px);
+  }
+
+  .content h2 {
+    max-width: 600px;
+    font-size: 84px;
+  }
+
+  .text {
+    grid-template-columns: 250px 250px;
+  }
+
+  .education {
+    width: 536px;
+  }
+}
+
+@media (max-width: 999px) {
+  .about {
+    height: auto;
+  }
+
+  .portrait {
+    position: relative;
+    width: 100%;
+    height: 620px;
+  }
+
+  .portrait img {
+    object-position: 50% 15%;
+  }
+
+  .content {
+    display: block;
+    height: auto;
+    padding-top: 0;
+  }
+
+  .content h2 {
+    padding-top: 44px;
+  }
+
+  .text {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 40px;
+  }
+
+  .education {
+    width: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .about {
+    margin-top: -14px;
+    clip-path: polygon(0 14px, 100% 0, 100% 100%, 0 calc(100% - 14px));
+  }
+
+  .portrait {
+    height: 470px;
+  }
+
+  .portrait img {
+    object-position: 50% 40%;
+  }
+
+  .content {
+    padding-bottom: 50px;
+  }
+
+  .content h2 {
+    padding-top: 34px;
+    font-size: 57px;
+  }
+
+  .text {
+    display: block;
+    margin-top: 28px;
+  }
+
+  .text p + p {
+    margin-top: 16px;
+  }
+}

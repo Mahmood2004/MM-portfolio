@@ -101,12 +101,12 @@ test("the favicon is the original file", async ({ page, request }) => {
   expect(createHash("md5").update(file).digest("hex")).toBe("235bdd6049f953602089f124b25abfe6");
 });
 
-test("the previous home sections still work below the new hero", async ({ page }) => {
+test("the home page has every section the menu points to", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1, name: "Mahmood Mohamad" })).toBeVisible();
-  for (const id of ["work", "experience", "about", "skills", "contact"]) {
-    await expect(page.locator(`#${id}`)).toBeAttached();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Mahmood Mohamad");
+  for (const id of ["work", "experience", "about", "contact"]) {
+    await expect(page.locator(`#${id}`)).toBeVisible();
   }
   expect(errors).toEqual([]);
 });

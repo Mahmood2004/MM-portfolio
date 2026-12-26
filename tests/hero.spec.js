@@ -89,9 +89,10 @@ test("the page's text and links are in the HTML", async ({ page, request }) => {
   const html = await (await request.get("/")).text();
   expect(html).toContain("Mahmood Mohamad</h1>");
   await openHome(page);
-  await expect(page.getByRole("heading", { level: 1 }).first()).toHaveText("Mahmood Mohamad");
-  await expect(page.getByRole("link", { name: "See the work" })).toHaveAttribute("href", "#work");
-  await expect(page.getByRole("link", { name: "Download CV" })).toHaveAttribute(
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Mahmood Mohamad");
+  const hero = page.locator("main section").first();
+  await expect(hero.getByRole("link", { name: "See the work" })).toHaveAttribute("href", "#work");
+  await expect(hero.getByRole("link", { name: "Download CV" })).toHaveAttribute(
     "href",
     "/Mahmood-Mohamad_CV.pdf",
   );

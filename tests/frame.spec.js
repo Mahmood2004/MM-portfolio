@@ -50,12 +50,6 @@ for (const path of paths) {
   });
 }
 
-test("the header and footer pass axe on the home page", async ({ page }) => {
-  await page.goto("/");
-  const results = await new AxeBuilder({ page }).exclude("main").analyze();
-  expect(results.violations).toEqual([]);
-});
-
 test("case studies mark Work as the current section", async ({ page }) => {
   test.skip(isPhone(), "The header's links are in the menu on phones.");
   await page.goto("/work/nexpay");

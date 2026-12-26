@@ -6,8 +6,11 @@ import { Header } from "./Header.jsx";
 import { PhoneMenu } from "./PhoneMenu.jsx";
 import styles from "./SiteLayout.module.css";
 
-/** The frame every page shares. "current" is the section the page belongs to. */
-export function SiteLayout({ current, children }) {
+/**
+ * The frame every page shares. "current" is the section the page belongs to,
+ * "footerLine" separates the footer from a page that ends in the same colour.
+ */
+export function SiteLayout({ current, footerLine = false, children }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef(null);
 
@@ -33,7 +36,7 @@ export function SiteLayout({ current, children }) {
       {/* The page has to be back on screen before the browser can scroll to one of its sections. */}
       <PhoneMenu open={menuOpen} onNavigate={() => flushSync(() => setMenuOpen(false))} />
       <main>{children}</main>
-      <Footer />
+      <Footer line={footerLine} />
     </div>
   );
 }
