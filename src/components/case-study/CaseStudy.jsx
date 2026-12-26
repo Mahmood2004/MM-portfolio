@@ -20,17 +20,24 @@ export function CaseStudy({ project, facts, next, children }) {
 
       {children}
 
-      <div className={styles.end}>
-        <div className="wrap">
-          <div>
-            <p className="note">Next project</p>
-            <a className={styles.next} href={next.path}>
-              {next.name}
-            </a>
-          </div>
-          {project.code && <a href={project.code}>View my frontend code</a>}
-        </div>
-      </div>
+      <NextProject next={next} code={project.code} codeLabel="View my frontend code" />
     </SiteLayout>
+  );
+}
+
+/** The way on at the bottom of a case study, with the project's code if it is public. */
+export function NextProject({ next, code, codeLabel }) {
+  return (
+    <div className={styles.end}>
+      <div className="wrap">
+        <div>
+          <p className="note">Next project</p>
+          <a className={styles.next} href={next.path}>
+            {next.name}
+          </a>
+        </div>
+        {code && <a href={code}>{codeLabel}</a>}
+      </div>
+    </div>
   );
 }

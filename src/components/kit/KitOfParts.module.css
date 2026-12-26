@@ -1,0 +1,234 @@
+.kit {
+  position: relative;
+  z-index: 0;
+  min-height: 900px;
+  /* The kit stands behind the header. */
+  margin-top: -84px;
+  overflow: hidden;
+}
+
+.intro {
+  position: absolute;
+  z-index: 2;
+  top: 126px;
+  left: max(var(--gutter), 50% - 720px + var(--gutter));
+  max-width: 520px;
+}
+
+.stage {
+  /* Read by kitScene.js: how much of the kit's space fits across, and how far right it stands. */
+  --units-across: 19.5;
+  --kit-shift: 0.185;
+
+  position: absolute;
+  inset: 0;
+}
+
+.stage canvas {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  /* Up and down still scrolls the page. */
+  touch-action: pan-y;
+}
+
+.stage canvas:active {
+  cursor: grabbing;
+}
+
+.still img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  max-width: 1440px;
+  transform: translate(-50%, -50%);
+}
+
+.stage[data-mode="live"] .still,
+.stage:not([data-mode="live"]) :is(canvas, .label) {
+  visibility: hidden;
+}
+
+.label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 1px 7px;
+  background: var(--sheet);
+  font-size: 18px;
+  font-weight: 700;
+  pointer-events: none;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.short {
+  display: none;
+}
+
+.controls {
+  position: absolute;
+  z-index: 3;
+  bottom: 54px;
+  left: max(var(--gutter), 50% - 720px + var(--gutter));
+  width: 420px;
+}
+
+.controls p {
+  min-height: 81px;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+.controls input {
+  display: inline-block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: none;
+  appearance: none;
+  cursor: ew-resize;
+}
+
+/* The slider is a ruler with a pointer on it. Browsers ignore these rules if they are combined. */
+.controls input::-webkit-slider-runnable-track {
+  height: 12px;
+  border-top: 2.5px solid var(--ink);
+  background: repeating-linear-gradient(90deg, var(--ink) 0 1.5px, transparent 1.5px 2.5%);
+}
+
+.controls input::-moz-range-track {
+  height: 12px;
+  border-top: 2.5px solid var(--ink);
+  background: repeating-linear-gradient(90deg, var(--ink) 0 1.5px, transparent 1.5px 2.5%);
+}
+
+.controls input::-webkit-slider-thumb {
+  width: 22px;
+  height: 34px;
+  margin-top: -13px;
+  border: 0;
+  border-radius: 0;
+  background: var(--cobalt);
+  clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%);
+  appearance: none;
+}
+
+.controls input::-moz-range-thumb {
+  width: 22px;
+  height: 34px;
+  border: 0;
+  border-radius: 0;
+  background: var(--cobalt);
+  clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%);
+}
+
+.ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -6px;
+  font-weight: 600;
+}
+
+.ends button:hover {
+  color: var(--cobalt);
+}
+
+/* The design covers 1440px and phones. Between them the kit moves clear of the text... */
+@media (max-width: 1240px) {
+  .stage {
+    --units-across: 22.5;
+    --kit-shift: 0.228;
+  }
+
+  .still img {
+    left: 56.8%;
+    width: 86.7%;
+  }
+
+  .long {
+    display: none;
+  }
+
+  .short {
+    display: inline;
+  }
+}
+
+/* ...and then moves below it, as on phones. */
+@media (max-width: 999px) {
+  .kit {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .intro {
+    position: relative;
+    top: auto;
+    left: auto;
+    padding: 126px var(--gutter) 0;
+    max-width: none;
+  }
+
+  .stage {
+    --units-across: 14;
+    --kit-shift: 0;
+
+    position: relative;
+    flex: none;
+    height: 620px;
+  }
+
+  .still img {
+    left: 50%;
+    width: 89.3%;
+  }
+
+  .controls {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    width: auto;
+    padding: 0 var(--gutter) 34px;
+  }
+}
+
+@media (max-width: 760px) {
+  .kit {
+    min-height: 844px;
+    margin-top: -64px;
+  }
+
+  .intro {
+    padding-top: 82px;
+  }
+
+  .stage {
+    --units-across: 12.5;
+
+    height: 390px;
+  }
+
+  .still img {
+    width: 100%;
+  }
+
+  .label {
+    padding: 0 4px;
+    font-size: 14px;
+  }
+
+  .controls p {
+    font-size: 17.5px;
+  }
+
+  .ends button {
+    min-height: 44px;
+  }
+}

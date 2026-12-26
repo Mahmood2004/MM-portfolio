@@ -1,9 +1,13 @@
 import styles from "./Band.module.css";
 
 /** A full-width section. With a "layer" it carries that layer's colour and name on its edge. */
-export function Band({ tone, layer, title, note, children }) {
+export function Band({ id, tone, layer, title, note, children }) {
   return (
-    <section className={`${styles.band} ${layer ? styles.layer : ""}`} data-band={tone}>
+    <section
+      id={id}
+      className={`${styles.band} ${layer ? styles.layer : ""}`}
+      data-band={tone}
+    >
       {layer && (
         <div className={styles.edge} data-tone={tone}>
           <span data-tone={tone}>{layer}</span>
