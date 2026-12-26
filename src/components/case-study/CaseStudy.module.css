@@ -1,0 +1,114 @@
+.header {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 26px;
+  align-items: end;
+  padding-top: 56px;
+  padding-bottom: 64px;
+}
+
+.header h1 {
+  grid-column: 1 / 9;
+  font-size: 112px;
+  letter-spacing: -0.05em;
+  line-height: 0.93;
+}
+
+.summary {
+  grid-column: 1 / 8;
+  margin-top: 26px;
+  font-size: 25px;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.facts {
+  grid-row: 1 / 3;
+  grid-column: 9 / 13;
+}
+
+.facts div {
+  padding: 10px 0;
+  border-top: 1.5px solid var(--line);
+}
+
+.facts dt {
+  color: var(--soft);
+  font: 500 15.5px/1.4 var(--condensed);
+}
+
+.facts dd {
+  font-weight: 600;
+}
+
+.end {
+  padding: 54px 0 70px;
+  border-top: 2.5px solid var(--ink);
+}
+
+.end > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.next {
+  font-size: 54px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  text-decoration: none;
+}
+
+.next:hover {
+  text-decoration: underline;
+}
+
+/* The design covers 1440px and phones. The sizes between them follow from those two. */
+@media (max-width: 1279px) {
+  .header h1 {
+    font-size: 84px;
+  }
+}
+
+@media (max-width: 999px) {
+  .header {
+    display: block;
+  }
+
+  .summary {
+    margin-bottom: 32px;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 26px;
+  }
+}
+
+@media (max-width: 760px) {
+  .header {
+    padding-top: 26px;
+    padding-bottom: 40px;
+  }
+
+  .header h1 {
+    font-size: 62px;
+  }
+
+  .summary {
+    margin: 18px 0 26px;
+    font-size: 20px;
+  }
+
+  .facts {
+    display: block;
+  }
+
+  .next {
+    font-size: 36px;
+  }
+}

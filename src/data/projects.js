@@ -23,6 +23,7 @@ export const nexPay = {
   summary:
     "A digital wallet for several currencies, with an AI assistant that answers questions about your own transactions.",
   part: "I worked mainly on the frontend. Not finished.",
+  code: "https://github.com/Mahmood2004/NexPay-Frontend",
   image: { src: nexPayLarge, srcSet: `${nexPaySmall} 800w, ${nexPayLarge} 1600w` },
 };
 
@@ -32,6 +33,7 @@ export const digitalHubLms = {
   summary:
     "A learning platform for students, instructors and admins, with an AI assistant for course questions.",
   part: "I worked on the frontend. Not finished.",
+  code: "https://github.com/Mahmood2004/LMS-Frontend",
   image: { src: lmsLarge, srcSet: `${lmsSmall} 800w, ${lmsLarge} 1600w` },
 };
 

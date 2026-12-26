@@ -18,12 +18,17 @@ export function Layer({ level, tone, missing = false, className = "", children }
   );
 }
 
-/** The name of a layer, with a line that leads to it. */
-export function LayerLabel({ title, note, className = "" }) {
+/** The name of a layer, with a line that leads to it. A button when it has an onClick. */
+export function LayerLabel({ title, note, className = "", ...button }) {
+  const Label = button.onClick ? "button" : "p";
   return (
-    <p className={`${styles.label} ${className}`}>
+    <Label
+      className={`${styles.label} ${className}`}
+      type={button.onClick ? "button" : undefined}
+      {...button}
+    >
       <strong>{title}</strong>
       <span className="note">{note}</span>
-    </p>
+    </Label>
   );
 }
