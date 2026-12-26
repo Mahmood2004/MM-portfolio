@@ -15,11 +15,21 @@ const MAX_WIDTH = 1440;
 /** Seconds to put the kit together with the buttons. */
 const BUILD_TIME = 3.6;
 
+/** How far one press of an arrow key turns the kit: left or right, then up or down. */
+const KEY_TURNS = {
+  ArrowLeft: [-0.3, 0],
+  ArrowRight: [0.3, 0],
+  ArrowUp: [0, -0.12],
+  ArrowDown: [0, 0.12],
+};
+
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const mix = (from, to, amount) => from + (to - from) * amount;
 
 async function loadPicture(url) {
   const texture = await new TextureLoader().loadAsync(url);
+  // Unpacks the picture in the background, so that drawing it for the first time is quick.
+  await texture.image.decode();
   texture.colorSpace = SRGBColorSpace;
   texture.anisotropy = 8;
   return texture;
@@ -45,6 +55,8 @@ export async function createKitScene({ stage, labels, pictures, onProgress, onAv
   const camera = new PerspectiveCamera(FIELD_OF_VIEW, 1, 0.1, 200);
   const kit = createKit({ shot, empty });
   scene.add(kit.group);
+  // The same goes for the programs that run on the graphics card.
+  await renderer.compileAsync(scene, camera);
 
   let progress = 0;
   let target = 0;
@@ -112,7 +124,15 @@ export async function createKitScene({ stage, labels, pictures, onProgress, onAv
     if (visible && width && !frame) frame = requestAnimationFrame(step);
   }
 
+  /** All the way round, but only a little up and down, so the kit can't get lost. */
+  function turnBy(x, y) {
+    turn.targetX = clamp(turn.targetX + x, -3.2, 3.2);
+    turn.targetY = clamp(turn.targetY + y, -0.35, 0.35);
+    requestDraw();
+  }
+
   function resize() {
+    if (stage.clientWidth === width && stage.clientHeight === height) return;
     width = stage.clientWidth;
     height = stage.clientHeight;
     if (!width) return;
@@ -148,18 +168,21 @@ export async function createKitScene({ stage, labels, pictures, onProgress, onAv
   });
   listen(canvas, "pointermove", (event) => {
     if (event.pointerId !== drag?.pointer) return;
-    // All the way round, but only a little up and down, so the kit can't get lost.
-    turn.targetX = clamp(turn.targetX + (event.clientX - drag.x) * 0.007, -3.2, 3.2);
-    turn.targetY = clamp(turn.targetY + (event.clientY - drag.y) * 0.004, -0.35, 0.35);
+    turnBy((event.clientX - drag.x) * 0.007, (event.clientY - drag.y) * 0.004);
     drag.x = event.clientX;
     drag.y = event.clientY;
-    requestDraw();
   });
   for (const type of ["pointerup", "pointercancel"]) {
     listen(canvas, type, (event) => {
       if (event.pointerId === drag?.pointer) drag = null;
     });
   }
+  listen(canvas, "keydown", (event) => {
+    const by = KEY_TURNS[event.key];
+    if (!by || event.altKey || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    turnBy(...by);
+  });
   listen(canvas, "webglcontextlost", () => onAvailable(false));
   listen(canvas, "webglcontextrestored", () => {
     onAvailable(true);
@@ -172,7 +195,10 @@ export async function createKitScene({ stage, labels, pictures, onProgress, onAv
     requestDraw();
   });
 
-  canvas.setAttribute("aria-hidden", "true");
+  // For keyboards. The captions beside the kit say what it shows.
+  canvas.tabIndex = 0;
+  canvas.setAttribute("role", "application");
+  canvas.setAttribute("aria-label", "The kit in 3D. The arrow keys turn it.");
   stage.prepend(canvas);
   resize();
   resizeObserver.observe(stage);

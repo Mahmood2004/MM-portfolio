@@ -1,23 +1,7 @@
-import { FaGitAlt, FaHtml5, FaJs, FaNodeJs, FaPython, FaReact } from "react-icons/fa";
-import {
-  SiAngular,
-  SiDjango,
-  SiExpress,
-  SiFastapi,
-  SiFastify,
-  SiGithub,
-  SiMongodb,
-  SiNestjs,
-  SiNextdotjs,
-  SiPostgresql,
-  SiPrisma,
-  SiTailwindcss,
-  SiTypescript,
-  SiVuedotjs,
-} from "react-icons/si";
-import { TbBrandReactNative } from "react-icons/tb";
-
-/** Columns is how many logos stand in a row on a wide screen. */
+/**
+ * "columns" is how many logos stand in a row on a wide screen.
+ * "logo" is the id of a drawing in assets/images/skill-logos.svg.
+ */
 export const skillLayers = [
   {
     tone: "screen",
@@ -25,15 +9,15 @@ export const skillLayers = [
     note: "What people see and use",
     columns: 5,
     skills: [
-      { name: "React.js", Icon: FaReact, color: "#0a7ea4" },
-      { name: "Next.js", Icon: SiNextdotjs, color: "#12161c" },
-      { name: "Angular", Icon: SiAngular, color: "#c3002f" },
-      { name: "Vue.js", Icon: SiVuedotjs, color: "#2e8b63" },
-      { name: "React Native", Icon: TbBrandReactNative, color: "#0a7ea4" },
-      { name: "TypeScript", Icon: SiTypescript, color: "#3178c6" },
-      { name: "JavaScript", Icon: FaJs, color: "#c9a400" },
-      { name: "Tailwind CSS", Icon: SiTailwindcss, color: "#0891b2" },
-      { name: "HTML", Icon: FaHtml5, color: "#e34f26" },
+      { name: "React.js", logo: "react", color: "#0a7ea4" },
+      { name: "Next.js", logo: "nextjs", color: "#12161c" },
+      { name: "Angular", logo: "angular", color: "#c3002f" },
+      { name: "Vue.js", logo: "vue", color: "#2e8b63" },
+      { name: "React Native", logo: "react-native", color: "#0a7ea4" },
+      { name: "TypeScript", logo: "typescript", color: "#3178c6" },
+      { name: "JavaScript", logo: "javascript", color: "#c9a400" },
+      { name: "Tailwind CSS", logo: "tailwind", color: "#0891b2" },
+      { name: "HTML", logo: "html", color: "#e34f26" },
     ],
   },
   {
@@ -42,13 +26,13 @@ export const skillLayers = [
     note: "Rules, services and APIs",
     columns: 4,
     skills: [
-      { name: "Node.js", Icon: FaNodeJs, color: "#3c873a" },
-      { name: "Express.js", Icon: SiExpress, color: "#12161c" },
-      { name: "NestJS", Icon: SiNestjs, color: "#e0234e" },
-      { name: "Fastify", Icon: SiFastify, color: "#12161c" },
-      { name: "Django", Icon: SiDjango, color: "#0c4b33" },
-      { name: "FastAPI", Icon: SiFastapi, color: "#05998b" },
-      { name: "Python", Icon: FaPython, color: "#306998" },
+      { name: "Node.js", logo: "nodejs", color: "#3c873a" },
+      { name: "Express.js", logo: "express", color: "#12161c" },
+      { name: "NestJS", logo: "nestjs", color: "#e0234e" },
+      { name: "Fastify", logo: "fastify", color: "#12161c" },
+      { name: "Django", logo: "django", color: "#0c4b33" },
+      { name: "FastAPI", logo: "fastapi", color: "#05998b" },
+      { name: "Python", logo: "python", color: "#306998" },
     ],
   },
   {
@@ -57,9 +41,9 @@ export const skillLayers = [
     note: "What the system remembers",
     columns: 3,
     skills: [
-      { name: "PostgreSQL", Icon: SiPostgresql, color: "#336791" },
-      { name: "MongoDB", Icon: SiMongodb, color: "#3f8f3c" },
-      { name: "Prisma", Icon: SiPrisma, color: "#2d3748" },
+      { name: "PostgreSQL", logo: "postgresql", color: "#336791" },
+      { name: "MongoDB", logo: "mongodb", color: "#3f8f3c" },
+      { name: "Prisma", logo: "prisma", color: "#2d3748" },
     ],
   },
   {
@@ -68,8 +52,8 @@ export const skillLayers = [
     note: "How the work moves",
     columns: 2,
     skills: [
-      { name: "Git", Icon: FaGitAlt, color: "#de4c36" },
-      { name: "GitHub", Icon: SiGithub, color: "#12161c" },
+      { name: "Git", logo: "git", color: "#de4c36" },
+      { name: "GitHub", logo: "github", color: "#12161c" },
     ],
   },
 ];

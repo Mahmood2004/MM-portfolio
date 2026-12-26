@@ -54,6 +54,14 @@ export function createTurntable(canvas, { onGrab, onView }) {
 
   const isSwaying = () => swaying && !calm.matches;
   const currentSway = () => sway((performance.now() - startTime) / 1000);
+  const isMoving = () =>
+    drag !== null ||
+    isSwaying() ||
+    Math.abs(angle[0] - target[0]) +
+      Math.abs(angle[1] - target[1]) +
+      Math.abs(speed[0]) +
+      Math.abs(speed[1]) >
+      0.0012;
 
   function draw() {
     const offset = isSwaying() ? currentSway() : [0, 0];
@@ -93,18 +101,12 @@ export function createTurntable(canvas, { onGrab, onView }) {
     move(Math.min(0.05, (time - lastTime) / 1000 || 0.016));
     lastTime = time;
     draw();
-    const settled =
-      Math.abs(angle[0] - target[0]) +
-        Math.abs(angle[1] - target[1]) +
-        Math.abs(speed[0]) +
-        Math.abs(speed[1]) <=
-      0.0012;
-    if (drag || isSwaying() || !settled) requestDraw();
+    requestDraw();
   }
 
   /** Nothing is drawn while the hero is off screen or the object is at rest. */
   function requestDraw() {
-    if (visible && width && !frame) frame = requestAnimationFrame(step);
+    if (visible && width && !frame && isMoving()) frame = requestAnimationFrame(step);
   }
 
   /** Ends the sway for good, and carries on from wherever it had got to. */
@@ -130,6 +132,7 @@ export function createTurntable(canvas, { onGrab, onView }) {
   }
 
   function resize() {
+    if (canvas.clientWidth === width && canvas.clientHeight === height) return;
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     if (!width) return;
@@ -212,6 +215,7 @@ export function createTurntable(canvas, { onGrab, onView }) {
   listen("webglcontextlost", (event) => event.preventDefault());
   listen("webglcontextrestored", () => {
     render = createWebglRenderer(canvas);
+    draw();
     requestDraw();
   });
 

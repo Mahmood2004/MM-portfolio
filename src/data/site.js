@@ -1,3 +1,6 @@
+/** Where the site is published. Canonical addresses, link previews and the sitemap use it. */
+export const address = "https://mm-portfolio-black.vercel.app";
+
 export const name = "Mahmood Mohamad";
 export const email = "mahmoudnasermhmd@gmail.com";
 export const cv = "/Mahmood-Mohamad_CV.pdf";

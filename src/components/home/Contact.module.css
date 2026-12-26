@@ -87,7 +87,8 @@
 }
 
 .sheet textarea::placeholder {
-  color: #8c96a5;
+  /* Just dark enough to read on white. */
+  color: #87919f;
   opacity: 1;
 }
 

@@ -84,7 +84,7 @@ export function LmsLayers({ screen }) {
                       ))}
                     </div>
                   ) : (
-                    <img {...screen} alt="" />
+                    <img {...screen} alt="" fetchPriority="high" />
                   )}
                 </Layer>
               ))

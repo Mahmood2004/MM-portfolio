@@ -84,6 +84,32 @@ test("the page-not-found page keeps its text clear of the drawing", async ({ pag
   }
 });
 
+test("nothing lies over a link or a button on any page", async ({ page }) => {
+  for (const path of [
+    "/",
+    "/work/atizan-ledger",
+    "/work/nexpay",
+    "/work/digitalhub-lms",
+    "/work/beyond-the-sky",
+    "/work/3d-wardrobe",
+    "/404.html",
+  ]) {
+    await page.goto(path);
+    const covered = await page.evaluate(() =>
+      [...document.querySelectorAll("a, button, input, textarea")]
+        .filter((element) => element.checkVisibility({ visibilityProperty: true }))
+        .filter((element) => {
+          element.scrollIntoView({ block: "center", behavior: "instant" });
+          const { x, y, width, height } = element.getBoundingClientRect();
+          const top = document.elementFromPoint(x + width / 2, y + height / 2);
+          return !top || !(element.contains(top) || top.contains(element));
+        })
+        .map((element) => element.textContent),
+    );
+    expect(covered, path).toEqual([]);
+  }
+});
+
 test("pointing at the logo stands its slash up", async ({ page }) => {
   test.skip(isPhone(), "Phones have nothing to point with.");
   await page.goto("/404.html");

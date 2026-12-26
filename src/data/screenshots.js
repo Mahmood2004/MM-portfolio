@@ -22,7 +22,7 @@ function screenshot(small, smallWidth, large, [width, height], shownWidth) {
   return {
     src: large,
     srcSet: `${small} ${smallWidth}w, ${large} ${width}w`,
-    sizes: `(max-width: 760px) 100vw, ${shownWidth}px`,
+    sizes: `(max-width: 760px) calc(100vw - 78px), (max-width: 1440px) ${Math.ceil(shownWidth / 14.4)}vw, ${shownWidth}px`,
     // The smaller file is rounded to whole pixels, so the shape comes from the larger one.
     ratio: `${width} / ${height}`,
   };
@@ -38,7 +38,11 @@ export const nexPay = {
 export const lms = {
   assignments: screenshot(lmsAssignmentsSmall, 800, lmsAssignmentsLarge, [1600, 891], 1296),
   attendance: screenshot(lmsAttendanceSmall, 800, lmsAttendanceLarge, [1600, 956], 855),
-  phone: screenshot(lmsPhoneSmall, 390, lmsPhoneLarge, [780, 1688], 300),
+  phone: {
+    ...screenshot(lmsPhoneSmall, 390, lmsPhoneLarge, [780, 1688], 300),
+    // Hardly gets smaller on narrower screens.
+    sizes: "300px",
+  },
   assistant: screenshot(lmsAssistantSmall, 800, lmsAssistantLarge, [1600, 956], 1296),
 };
 

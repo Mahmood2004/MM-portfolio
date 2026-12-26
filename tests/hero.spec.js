@@ -222,6 +222,21 @@ test("the object is also drawn where WebGL is turned off", async ({ page }) => {
     .toBeGreaterThan(0.03);
 });
 
+test("without WebGL, which is slow, the object is drawn once and then rests", async ({ page }) => {
+  await turnOffWebgl(page);
+  await page.addInitScript(() => {
+    window.drawn = 0;
+    const { clearRect } = CanvasRenderingContext2D.prototype;
+    CanvasRenderingContext2D.prototype.clearRect = function (...rest) {
+      window.drawn++;
+      return clearRect.apply(this, rest);
+    };
+  });
+  await openHome(page);
+  await page.waitForTimeout(500);
+  expect(await drawn(page)).toBe(1);
+});
+
 test("the hero passes axe", async ({ page }) => {
   await openHome(page);
   const results = await new AxeBuilder({ page }).include("main > section").analyze();

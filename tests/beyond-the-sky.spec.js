@@ -292,6 +292,37 @@ test("dragging turns the kit", async ({ page }) => {
   await expect.poll(place).not.toBe(before);
 });
 
+test("the arrow keys turn the kit too", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(path);
+  await expectMode(page, "live");
+  const kit = page.getByRole("application", { name: "The kit in 3D. The arrow keys turn it." });
+  const place = () =>
+    stage(page)
+      .locator("span")
+      .first()
+      .evaluate((label) => label.style.transform);
+  await page.getByRole("link", { name: "How access works" }).focus();
+  await page.keyboard.press("Tab");
+  await expect(kit).toBeFocused();
+  await expect(kit).toHaveCSS("outline-style", "solid");
+
+  const start = await place();
+  for (const [there, back] of [
+    ["ArrowRight", "ArrowLeft"],
+    ["ArrowDown", "ArrowUp"],
+  ]) {
+    await page.keyboard.press(there);
+    await expect.poll(place).not.toBe(start);
+    await page.keyboard.press(back);
+    await expect.poll(place).toBe(start);
+  }
+  // The page itself stays where it is.
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  await page.keyboard.press("Tab");
+  await expect(slider(page)).toBeFocused();
+});
+
 test("on a phone the title comes first, and swiping up over the kit scrolls the page", async ({
   page,
 }) => {

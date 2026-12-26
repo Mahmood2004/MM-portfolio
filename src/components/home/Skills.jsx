@@ -1,4 +1,5 @@
 import { useState } from "react";
+import logos from "../../assets/images/skill-logos.svg";
 import { skillLayers } from "../../data/skills.js";
 import styles from "./Skills.module.css";
 
@@ -34,9 +35,11 @@ export function Skills() {
             style={{ "--order": i }}
           >
             <ul style={{ "--columns": columns, "--fewer-columns": skills.length > 3 ? 3 : 2 }}>
-              {skills.map(({ name, Icon, color }) => (
+              {skills.map(({ name, logo, color }) => (
                 <li key={name} style={{ "--brand": color }}>
-                  <Icon aria-hidden="true" />
+                  <svg aria-hidden="true">
+                    <use href={`${logos}#${logo}`} />
+                  </svg>
                   <b>{name}</b>
                 </li>
               ))}

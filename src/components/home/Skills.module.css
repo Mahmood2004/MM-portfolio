@@ -97,6 +97,7 @@
 .layer svg {
   width: 62px;
   height: 62px;
+  fill: currentColor;
 }
 
 .layer li:hover svg {

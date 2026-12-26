@@ -109,6 +109,15 @@ test("each skills button raises its layer", async ({ page }) => {
   }
 });
 
+test("every skill has its logo", async ({ page }) => {
+  const logos = page.locator("li svg use");
+  await expect(logos).toHaveCount(21);
+  // A logo that is missing from the file of drawings has no size.
+  await expect
+    .poll(() => logos.evaluateAll((all) => Math.min(...all.map((logo) => logo.getBBox().width))))
+    .toBeGreaterThan(5);
+});
+
 test.describe("contact", () => {
   test.beforeEach(async ({ page }) => {
     await page.evaluate(() => {

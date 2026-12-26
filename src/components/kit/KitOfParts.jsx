@@ -114,6 +114,7 @@ export function KitOfParts({ children }) {
             srcSet={`${wideSmall} 1440w, ${wideLarge} 2880w`}
             sizes="(max-width: 1440px) 100vw, 1440px"
             alt=""
+            fetchPriority="high"
           />
         </picture>
         {["Interface", "Permission checks", "Database"].map((label, i) => (

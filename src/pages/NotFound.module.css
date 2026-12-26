@@ -24,6 +24,8 @@
   right: 0;
   width: 900px;
   height: 900px;
+  /* Its empty corners lie over the footer, whose links must stay clickable. */
+  pointer-events: none;
 }
 
 .stack {

@@ -34,6 +34,11 @@
   touch-action: pan-y;
 }
 
+/* The stage fills the page from edge to edge, so the outline goes inside. */
+.stage canvas:focus-visible {
+  outline-offset: -6px;
+}
+
 .stage canvas:active {
   cursor: grabbing;
 }
