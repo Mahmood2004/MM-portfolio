@@ -1,8 +1,12 @@
+import { useRef } from "react";
 import { cv, email, gitHub, linkedIn, name, sections } from "../../data/site.js";
 import styles from "./Footer.module.css";
 import { Logo } from "./Logo.jsx";
+import { PrivacyDialog } from "./PrivacyDialog.jsx";
 
 export function Footer({ line = false }) {
+  const privacy = useRef(null);
+
   return (
     <footer className={line ? styles.line : undefined}>
       <div className={`wrap ${styles.footer}`}>
@@ -19,9 +23,17 @@ export function Footer({ line = false }) {
               {label}
             </a>
           ))}
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            onClick={() => privacy.current.showModal()}
+          >
+            Privacy
+          </button>
         </nav>
         <p>© 2027 {name}</p>
       </div>
+      <PrivacyDialog ref={privacy} />
     </footer>
   );
 }

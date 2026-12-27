@@ -21,8 +21,18 @@
   text-decoration: none;
 }
 
-.footer nav a:hover {
+.footer nav :is(a, button):hover {
   text-decoration: underline;
+}
+
+/* Privacy opens a dialog, so it is a button that looks like the links beside it. */
+.footer nav button {
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+
+.footer nav button:hover {
+  color: var(--cobalt);
 }
 
 .elsewhere {
@@ -33,7 +43,8 @@
   color: var(--soft);
 }
 
-@media (min-width: 1000px) {
+/* Narrower than this, the space goes to keeping the footer in one row. */
+@media (min-width: 1290px) {
   .footer .sections {
     margin-left: 26px;
   }
@@ -55,7 +66,14 @@
     width: 100%;
   }
 
-  .footer nav a {
+  /* Five words in one row down to 360px: 322px is their width and the page's edges. */
+  .footer .sections {
+    flex-wrap: wrap;
+    column-gap: clamp(9px, (100vw - 322px) / 4, 22px);
+    row-gap: 0;
+  }
+
+  .footer nav :is(a, button) {
     padding: 9px 0;
   }
 
@@ -65,7 +83,8 @@
 }
 
 @media (max-width: 359px) {
-  .footer nav {
-    gap: 14px;
+  .footer nav,
+  .footer .sections {
+    column-gap: 14px;
   }
 }

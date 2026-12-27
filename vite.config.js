@@ -12,6 +12,11 @@ function previewLikeVercel() {
       const rules = JSON.parse(readFileSync(path.join(config.root, 'vercel.json'))).headers
       middlewares.use((req, res, next) => {
         const { pathname } = new URL(req.url, 'http://localhost')
+        // Vercel serves the Web Analytics script itself. An empty one stands in for it here.
+        if (pathname === '/_vercel/insights/script.js') {
+          res.setHeader('Content-Type', 'text/javascript')
+          return res.end()
+        }
         for (const { source, headers } of rules) {
           if (!new RegExp(`^${source}$`).test(pathname)) continue
           for (const { key, value } of headers) res.setHeader(key, value)

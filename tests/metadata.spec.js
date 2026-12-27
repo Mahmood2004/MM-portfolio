@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const address = "https://mm-portfolio-black.vercel.app";
+const address = "https://mahmood-mohamad.vercel.app";
 const titles = {
   "/": "Mahmood Mohamad, Full Stack Developer",
   "/work/atizan-ledger": "Atizan Ledger, Mahmood Mohamad",

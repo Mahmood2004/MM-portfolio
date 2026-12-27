@@ -1,6 +1,6 @@
 # Portfolio of Mahmood Mohamad
 
-Seven pages, built as finished HTML with React and Vite: the home page, five case studies and a page for unknown addresses. Live at https://mm-portfolio-black.vercel.app.
+Seven pages, built as finished HTML with React and Vite: the home page, five case studies and a page for unknown addresses. Live at https://mahmood-mohamad.vercel.app.
 
 ## Commands
 

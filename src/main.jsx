@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/react";
 import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { loadPage, matchRoute } from "./routes.js";
@@ -9,6 +10,7 @@ const Page = await loadPage(route);
 const app = (
   <StrictMode>
     <Page />
+    <Analytics />
   </StrictMode>
 );
 

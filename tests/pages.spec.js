@@ -86,11 +86,19 @@ test("fonts and everything else come from the site itself", async ({ page }) => 
   expect(elsewhere).toEqual([]);
 });
 
-test("the CV is the supplied file", async ({ request }) => {
-  const response = await request.get("/Mahmood-Mohamad_CV.pdf");
+test("every CV link opens the supplied file", async ({ page, request }) => {
+  await page.goto("/");
+  const links = await page
+    .locator("a", { hasText: "CV" })
+    .evaluateAll((all) => all.map((link) => link.getAttribute("href")));
+  // The header, the phone menu, the hero, the contact section and the footer.
+  expect(links).toEqual(Array(5).fill("/Mahmood-Mohamad_CV.pdf"));
+
+  const response = await request.get(links[0]);
+  expect(response.status()).toBe(200);
   expect(response.headers()["content-type"]).toBe("application/pdf");
   expect(createHash("md5").update(await response.body()).digest("hex")).toBe(
-    "2565e4a6e403f7755cb296e25d4059a2",
+    "be79863c19970a72cd703084331397eb",
   );
 });
 
